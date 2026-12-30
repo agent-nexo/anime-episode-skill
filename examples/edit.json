@@ -1,0 +1,16 @@
+{
+  "size": [1920, 816],
+  "font": "Arial",
+  "loudness": -16,
+  "effects_volume": 1.0,
+  "clips": [
+    {"id": "A", "file": "takes/A1.mp4", "in": 8, "out": 229},
+    {"id": "title", "still": "title.png", "frames": 72},
+    {"id": "B", "file": "takes/B2.mp4", "in": 7, "out": 313},
+    {"id": "end", "color": "white", "frames": 36}
+  ],
+  "subs": [
+    {"clip": "B", "start": 5.75, "end": 8.8, "text": "Recupera la llave antes del amanecer.", "gain": 4}
+  ],
+  "score": {"file": "music.mp3", "start": 0, "volume": 0.5}
+}
