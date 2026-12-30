@@ -13,10 +13,10 @@ Kling accepts only a first and a last frame, so all references go in **one wide 
 2. Make a clean sheet per character, prop and place, with the style frame as reference image.
 3. Combine the sheets into the board for each setting: ask the image model to place them, or join them with an image tool, which cannot change the faces.
 
-Example with Replicate (check the model page for current inputs and price):
+Example (providers and prices in `providers.md`):
 
-    python3 scripts/generate.py google/nano-banana-pro boards/A.jpg prompt=@prompts/board-A.txt \
-      "image_input[]=file:sheets/hero.jpg" "image_input[]=file:sheets/street.jpg" aspect_ratio=21:9 output_format=jpg
+    python3 scripts/generate.py nano-banana-pro boards/A.jpg prompt=@prompts/board-A.txt \
+      "image_input[]=file:sheets/hero.jpg" "image_input[]=file:sheets/street.jpg" aspect_ratio=21:9 resolution=2K output_format=jpg
 
 Kling keeps the board's shape: a 21:9 board gives a 21:9 video, a 9:16 board gives a vertical one.
 

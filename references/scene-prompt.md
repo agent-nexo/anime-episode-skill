@@ -15,10 +15,10 @@ Write the blocks in this order:
 
 Run it:
 
-    python3 scripts/generate.py kwaivgi/kling-v4.5-preview takes/A1.mp4 prompt=@prompts/A1.txt \
+    python3 scripts/generate.py kling takes/A1.mp4 prompt=@prompts/A1.txt \
       start_image=file:boards/A.jpg duration=15 resolution=480p
 
-It shows the request and the estimate. Add `--yes` only inside the budget the user approved.
+Add `--provider treg` or `--provider kie` to use another provider (`providers.md`). It shows the request and the estimate. Add `--yes` only inside the budget the user approved.
 
 ## Wording that avoided a failure
 

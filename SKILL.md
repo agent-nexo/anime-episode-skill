@@ -18,7 +18,7 @@ Do not draw one still per shot and animate each still alone: the model re-invent
 ## Before you start
 
 - `ffmpeg` and `uv` installed.
-- A way to generate images and video. Default: a Replicate token in `REPLICATE_API_TOKEN` and `scripts/generate.py`. If the user already has another provider or connected tool for Kling, use that. Never ask the user to paste the token in the chat; they set it in their terminal.
+- A provider for images and video: Replicate, treg or Kie, all through `scripts/generate.py --provider …`. Read `references/providers.md` for prices, setup and differences. Use the one the user already has (check which of `REPLICATE_API_TOKEN`, `TREG_TOKEN`, `KIE_API_KEY` is set, without printing it) or a connected tool for Kling. If they have none, show the price table and let them choose. Mention that the treg sign-up link is a referral. Never ask the user to paste a key in the chat; they set it in their terminal.
 - Music the user has the right to use. The score is added in the edit, not generated in each scene.
 
 ## Workflow
@@ -26,13 +26,13 @@ Do not draw one still per shot and animate each still alone: the model re-invent
 1. **Brief.** One line: who wants what, what stops them, what turns. Agree length, format, voice language and subtitles. If there is a reference video, watch it frame by frame and run `scripts/gate.py` on it. Take rhythm and mood from it, never its characters or footage.
 2. **Bible and state ledger.** Fill `references/bible-template.md` before drawing. Dirt, wounds, clothes and held items change only through something seen on screen.
 3. **Boards.** One per setting. Read `references/boards.md`. Show them and wait for approval before any video.
-4. **Price and yes.** Quote images, drafts and retakes with today's prices from the provider's page. Budget 2 takes per scene. Generate nothing paid until the user agrees to a limit, then stay inside it.
+4. **Price and yes.** Quote images, drafts, retakes and 1080p finals for the chosen provider, with today's prices from its page (`references/providers.md` has the last ones checked). Budget 2 takes per scene. Generate nothing paid until the user agrees to a limit, then stay inside it.
 5. **Hardest scene first**, 10-15 s at 480p: two characters, the prop, one spoken line. If it fails, change the method, not only the wording. Show it before making the rest.
 6. **All scenes at 480p.** Write prompts with `references/scene-prompt.md`. Run several at the same time; one can take much longer than the others.
 7. **Gate on every take.** Read `references/quality-gate.md`. Look at the sheets, listen to the lines, note what fails.
 8. **Edit.** Read `references/edit.md`, write `edit.json`, build with `scripts/cut.py`.
 9. **Review the whole cut** shot by shot and fix what fails before showing it.
-10. **High resolution only after the user approves the draft.** It is a new take, not an upscale: it will differ, so run the gate again.
+10. **High resolution only after the user approves the draft.** It is a new take, not an upscale: it will differ, so run the gate again. Exception: on Kie, a take made with `draft=true` can be turned into 1080p with `kling-final` (documented by Kie, not tested here); decide this before making the drafts.
 
 ## Direction
 
